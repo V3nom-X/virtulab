@@ -23,6 +23,7 @@ export type Database = {
           name: string
           points: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -53,6 +54,7 @@ export type Database = {
           start_date: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string | null
@@ -85,6 +87,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -119,6 +122,7 @@ export type Database = {
           max_participants: number | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           experiment_id?: string | null
@@ -159,6 +163,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           components?: Json | null
           created_at?: string
@@ -192,6 +197,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -225,6 +231,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           experiment_id: string
@@ -258,6 +265,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -295,6 +303,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["experiment_category"]
           created_at?: string
@@ -333,6 +342,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel_id: string
           channel_name: string
@@ -354,17 +364,18 @@ export type Database = {
           bench_seconds: number
           client_key: string
           completed_labs: string[]
-          data: Json
+          data: NonNullable<Json>
           id: string
           name: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bench_seconds?: number
           client_key: string
           completed_labs?: string[]
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           updated_at?: string
@@ -374,7 +385,7 @@ export type Database = {
           bench_seconds?: number
           client_key?: string
           completed_labs?: string[]
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           name?: string
           updated_at?: string
@@ -393,6 +404,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -424,6 +436,7 @@ export type Database = {
           score: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -456,21 +469,22 @@ export type Database = {
           experiment_id: string
           id: string
           passing_score: number | null
-          questions: Json
+          questions: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           experiment_id: string
           id?: string
           passing_score?: number | null
-          questions?: Json
+          questions?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           experiment_id?: string
           id?: string
           passing_score?: number | null
-          questions?: Json
+          questions?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -491,6 +505,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cursor_x?: number | null
           cursor_y?: number | null
@@ -524,6 +539,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_id: string
           earned_at?: string
@@ -562,6 +578,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cinematic_video_enabled?: boolean
           color_blind_mode?: boolean | null
@@ -605,6 +622,7 @@ export type Database = {
           time_spent_seconds: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean | null
           completed_at?: string | null
@@ -641,6 +659,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -677,9 +696,9 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_room_participant: { Args: { _room_id: string }; Returns: boolean }
-      mfa_satisfied: { Args: never; Returns: boolean }
+      mfa_satisfied: { Args: Record<PropertyKey, never>; Returns: boolean }
       record_experiment_time: {
         Args: { _experiment_id: string; _seconds: number }
         Returns: undefined
