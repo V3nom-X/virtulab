@@ -70,31 +70,34 @@ const Community = () => {
         .eq('is_public', true)
         .order('created_at', { ascending: false });
 
-      // Fetch likes count for each experiment
-      const experimentsWithStats = await Promise.all(
-        (expData || []).map(async (exp) => {
-          const { count: likesCount } = await supabase
+      const publicExperiments = expData || [];
+      const publicExperimentIds = publicExperiments.map((experiment) => experiment.id);
+      const engagementByExperiment = new Map<string, { likes_count: number; comments_count: number }>();
+      const likedExperimentIds = new Set<string>();
+
+      if (user && publicExperimentIds.length > 0) {
+        const [engagementResult, likedResult] = await Promise.all([
+          supabase.rpc('get_public_experiment_engagement_counts', {
+            _experiment_ids: publicExperimentIds,
+          }),
+          supabase
             .from('experiment_likes')
-            .select('*', { count: 'exact', head: true })
-            .eq('experiment_id', exp.id);
+            .select('experiment_id')
+            .eq('user_id', user.id)
+            .in('experiment_id', publicExperimentIds),
+        ]);
 
-          const { count: commentsCount } = await supabase
-            .from('experiment_comments')
-            .select('*', { count: 'exact', head: true })
-            .eq('experiment_id', exp.id);
+        if (engagementResult.error) throw engagementResult.error;
+        if (likedResult.error) throw likedResult.error;
 
-          // Check if current user liked this experiment
-          let isLiked = false;
-          if (user) {
-            const { data: likeData } = await supabase
-              .from('experiment_likes')
-              .select('id')
-              .eq('experiment_id', exp.id)
-              .eq('user_id', user.id)
-              .single();
-            isLiked = !!likeData;
-          }
+        engagementResult.data?.forEach((counts) => {
+          engagementByExperiment.set(counts.experiment_id, counts);
+        });
+        likedResult.data?.forEach((like) => likedExperimentIds.add(like.experiment_id));
+      }
 
+      const experimentsWithStats = await Promise.all(
+        publicExperiments.map(async (exp) => {
           // Get author profile
           const { data: profile } = await supabase
             .from('profiles')
@@ -107,11 +110,11 @@ const Community = () => {
             title: exp.title,
             description: exp.description,
             author: profile?.username || profile?.full_name || 'Anonymous',
-            likes: likesCount || 0,
-            comments: commentsCount || 0,
+            likes: engagementByExperiment.get(exp.id)?.likes_count || 0,
+            comments: engagementByExperiment.get(exp.id)?.comments_count || 0,
             created_at: exp.created_at,
             user_id: exp.user_id,
-            is_liked: isLiked,
+            is_liked: likedExperimentIds.has(exp.id),
           };
         })
       );

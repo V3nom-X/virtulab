@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798532991810,
+      "tag": "0000_scope_user_data_reads_and_protect_quiz_keys",
+      "breakpoints": true
+    }
+  ]
+}

@@ -682,6 +682,14 @@ export type Database = {
         Args: { _experiment_id: string }
         Returns: boolean
       }
+      get_public_experiment_engagement_counts: {
+        Args: { _experiment_ids: string[] }
+        Returns: {
+          comments_count: number
+          experiment_id: string
+          likes_count: number
+        }[]
+      }
       grade_quiz: {
         Args: { _answers: Json; _quiz_id: string }
         Returns: {
